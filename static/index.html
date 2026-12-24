@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlinkVeil — Local video redaction</title>
+<link rel="icon" href="/static/blink.svg"><link rel="stylesheet" href="/static/editor.css">
+<link rel="stylesheet" href="/static/review.css">
+<script src="/static/icons.js" defer></script><script src="/static/editor.js" defer></script><script src="/static/review.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="/static/blink.svg" alt="">BlinkVeil</div>
+ <div class="file"><i data-lucide="file-video"></i><b id="filename">Profile walkthrough.mp4</b><button id="sample" title="Try a different recording">Samples <i data-lucide="chevron-down"></i></button></div>
+ <div class="right tools">
+  <button class="secure plain" id="info"><i data-lucide="shield-check"></i><span>Local processing</span></button>
+  <button id="audit"><i data-lucide="scan-eye"></i>Privacy review</button>
+  <button id="new"><i data-lucide="upload"></i>Open video</button>
+  <button id="export" class="primary" disabled><i data-lucide="download"></i>Export<span class="wide"> video</span></button>
+ </div>
+</header>
+<main>
+ <section class="viewer">
+  <div class="viewHead">
+   <button class="plain" id="examples"><i data-lucide="gallery-horizontal-end"></i>Samples</button><div class="previewTitle">Preview</div>
+   <div class="segment" aria-label="Preview mode">
+    <button id="before" aria-pressed="false">Original</button><button id="after" aria-pressed="true">Redacted</button>
+   </div>
+   <button id="draw" class="plain" aria-pressed="false"><i data-lucide="square-dashed-mouse-pointer"></i>Draw mask</button>
+  </div>
+  <div id="stage">
+   <div class="movie" id="movie">
+    <video muted playsinline preload="auto" id="video" disablepictureinpicture></video>
+    <div id="cover"></div>
+   </div>
+   <div id="hint" hidden>Drag a rectangle over the video · Esc to cancel</div>
+  </div>
+  <div class="transport">
+   <div class="timestamp"><b id="now">00:00.00</b><span>/</span><span id="duration">00:12.00</span></div>
+   <div class="playback">
+    <button class="plain" id="prev" title="Previous frame (←)" aria-label="Previous frame"><i data-lucide="step-back"></i></button>
+    <button class="plain" id="play" title="Play or pause (Space)" aria-label="Play"><i data-lucide="play"></i></button>
+    <button class="plain" id="next" title="Next frame (→)" aria-label="Next frame"><i data-lucide="step-forward"></i></button>
+   </div>
+   <div class="right tools">
+    <i data-lucide="volume-x" class="mute"></i>
+    <select aria-label="Playback speed" title="Playback speed" id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    <button class="plain" id="full" title="Toggle fullscreen (F)" aria-label="Toggle fullscreen"><i data-lucide="maximize"></i></button>
+   </div>
+  </div>
+ </section>
+ <aside>
+  <div class="sideHead"><h1>Detections</h1><b id="count" class="count">0</b>
+   <button class="plain right" id="rescan" title="Rescan video and set custom keywords" aria-label="Rescan video"><i data-lucide="refresh-cw"></i></button>
+  </div>
+  <div class="summary">
+   <div><span class="dot"></span><b id="selected">Scan complete</b></div>
+   <button class="plain" id="toggle">Deselect all</button>
+  </div>
+  <div id="rows"></div>
+  <div class="sideFoot">
+   <button class="plain" id="flash" hidden><i data-lucide="scan-line"></i><span id="brief"></span><i data-lucide="arrow-right"></i></button>
+   <button id="keyword"><i data-lucide="plus"></i>Add keyword</button>
+   <div class="note"><i data-lucide="info"></i><span>Review before sharing. AI can miss small or fast-moving text.</span></div>
+  </div>
+ </aside>
+</main>
+<section class="timeline">
+ <div class="timelineHead">
+  <h2>Timeline</h2><span id="total" class="meta"></span>
+  <div class="right tools">
+   <button class="plain" id="shortcuts" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><i data-lucide="keyboard"></i></button>
+   <span class="divider"></span>
+   <button id="out" class="plain" aria-label="Zoom out" title="Zoom out"><i data-lucide="minus"></i></button>
+   <input id="zoom" type="range" min="100" max="500" step="50" value="100" aria-label="Timeline zoom">
+   <button id="in" class="plain" aria-label="Zoom in" title="Zoom in"><i data-lucide="plus"></i></button>
+  </div>
+ </div>
+ <div id="scroll"><div id="line">
+  <div id="ruler"></div><canvas id="strip" aria-label="Video thumbnail strip"></canvas>
+  <div id="tracks"></div>
+  <div id="playhead"><span></span></div>
+ </div></div>
+</section>
+<div id="toast" role="status" hidden></div>
+<dialog id="dialog" aria-labelledby="modalTitle">
+ <div class="modalHead"><h2 id="modalTitle"></h2><button id="close" aria-label="Close" class="plain right"><i data-lucide="x"></i></button></div>
+ <div id="modal"></div>
+</dialog>
+<input hidden id="file" type="file" accept=".mp4,.mov,.webm,.avi,video/mp4,video/webm,video/quicktime,video/x-msvideo">
+</body></html>

@@ -1,0 +1,71 @@
+{
+  "masks": [
+    {
+      "id": "m1",
+      "group": "g1",
+      "kind": "person",
+      "start": 0,
+      "end": 74,
+      "x": 530,
+      "y": 248,
+      "w": 153,
+      "h": 45,
+      "first": 0,
+      "until": 72,
+      "confidence": 1.0,
+      "at": 0
+    },
+    {
+      "id": "m2",
+      "group": "g2",
+      "kind": "organization",
+      "start": 63,
+      "end": 146,
+      "x": 530,
+      "y": 246,
+      "w": 146,
+      "h": 46,
+      "first": 72,
+      "until": 144,
+      "confidence": 0.988,
+      "at": 72
+    },
+    {
+      "id": "m3",
+      "group": "g3",
+      "kind": "email",
+      "start": 135,
+      "end": 216,
+      "x": 531,
+      "y": 371,
+      "w": 313,
+      "h": 40,
+      "first": 144,
+      "until": 216,
+      "confidence": 0.997,
+      "at": 144
+    }
+  ],
+  "links": [
+    {
+      "rule": "name-email",
+      "groups": [
+        "g1",
+        "g3"
+      ]
+    },
+    {
+      "rule": "work-email",
+      "groups": [
+        "g2",
+        "g3"
+      ]
+    }
+  ],
+  "stats": {
+    "sampled": 3,
+    "changed": 0,
+    "tracked": 0
+  },
+  "frames": 216
+}

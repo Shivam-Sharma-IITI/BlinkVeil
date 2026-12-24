@@ -1,0 +1,71 @@
+{
+  "masks": [
+    {
+      "id": "m1",
+      "group": "g1",
+      "kind": "person",
+      "start": 0,
+      "end": 60,
+      "x": 185,
+      "y": 263,
+      "w": 163,
+      "h": 43,
+      "first": 0,
+      "until": 60,
+      "confidence": 0.99,
+      "at": 0
+    },
+    {
+      "id": "m2",
+      "group": "g2",
+      "kind": "email",
+      "start": 0,
+      "end": 60,
+      "x": 662,
+      "y": 263,
+      "w": 222,
+      "h": 42,
+      "first": 0,
+      "until": 60,
+      "confidence": 0.998,
+      "at": 0
+    },
+    {
+      "id": "m3",
+      "group": "g3",
+      "kind": "phone",
+      "start": 0,
+      "end": 60,
+      "x": 185,
+      "y": 383,
+      "w": 208,
+      "h": 43,
+      "first": 0,
+      "until": 60,
+      "confidence": 0.972,
+      "at": 0
+    },
+    {
+      "id": "m4",
+      "group": "g4",
+      "kind": "email",
+      "start": 20,
+      "end": 37,
+      "x": 1020,
+      "y": 28,
+      "w": 224,
+      "h": 47,
+      "first": 29,
+      "until": 35,
+      "confidence": 0.977,
+      "at": 29
+    }
+  ],
+  "links": [],
+  "stats": {
+    "sampled": 2,
+    "changed": 1,
+    "tracked": 0
+  },
+  "frames": 60
+}

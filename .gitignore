@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.mp4
+!sample.mp4
+*.avi
+*.webm
+*.mov
+*.log
+BlinkVeil-report*.json
+.DS_Store
+.vscode/
+
+local-install.flag

@@ -1,0 +1,153 @@
+{
+  "masks": [
+    {
+      "id": "m1",
+      "group": "g1",
+      "kind": "person",
+      "start": 0,
+      "end": 98,
+      "x": 530,
+      "y": 248,
+      "w": 152,
+      "h": 45,
+      "first": 0,
+      "until": 96,
+      "confidence": 0.998,
+      "at": 0
+    },
+    {
+      "id": "m2",
+      "group": "g2",
+      "kind": "email",
+      "start": 0,
+      "end": 98,
+      "x": 529,
+      "y": 369,
+      "w": 266,
+      "h": 44,
+      "first": 0,
+      "until": 96,
+      "confidence": 1.0,
+      "at": 0
+    },
+    {
+      "id": "m3",
+      "group": "g3",
+      "kind": "phone",
+      "start": 0,
+      "end": 98,
+      "x": 532,
+      "y": 488,
+      "w": 233,
+      "h": 40,
+      "first": 0,
+      "until": 96,
+      "confidence": 0.969,
+      "at": 0
+    },
+    {
+      "id": "m4",
+      "group": "g4",
+      "kind": "secret",
+      "start": 87,
+      "end": 170,
+      "x": 531,
+      "y": 370,
+      "w": 282,
+      "h": 39,
+      "first": 96,
+      "until": 168,
+      "confidence": 0.97,
+      "at": 96
+    },
+    {
+      "id": "m5",
+      "group": "g5",
+      "kind": "ip",
+      "start": 159,
+      "end": 218,
+      "x": 530,
+      "y": 369,
+      "w": 154,
+      "h": 40,
+      "first": 168,
+      "until": 216,
+      "confidence": 1.0,
+      "at": 168
+    },
+    {
+      "id": "m6",
+      "group": "g2",
+      "kind": "email",
+      "start": 188,
+      "end": 205,
+      "x": 1001,
+      "y": 70,
+      "w": 243,
+      "h": 41,
+      "first": 197,
+      "until": 203,
+      "confidence": 0.999,
+      "at": 197
+    },
+    {
+      "id": "m7",
+      "group": "g1",
+      "kind": "person",
+      "start": 207,
+      "end": 288,
+      "x": 530,
+      "y": 248,
+      "w": 152,
+      "h": 45,
+      "first": 216,
+      "until": 288,
+      "confidence": 0.998,
+      "at": 216
+    },
+    {
+      "id": "m8",
+      "group": "g2",
+      "kind": "email",
+      "start": 207,
+      "end": 288,
+      "x": 529,
+      "y": 369,
+      "w": 266,
+      "h": 44,
+      "first": 216,
+      "until": 288,
+      "confidence": 1.0,
+      "at": 216
+    },
+    {
+      "id": "m9",
+      "group": "g3",
+      "kind": "phone",
+      "start": 207,
+      "end": 288,
+      "x": 532,
+      "y": 488,
+      "w": 233,
+      "h": 40,
+      "first": 216,
+      "until": 288,
+      "confidence": 0.969,
+      "at": 216
+    }
+  ],
+  "links": [
+    {
+      "rule": "name-email",
+      "groups": [
+        "g1",
+        "g2"
+      ]
+    }
+  ],
+  "stats": {
+    "sampled": 4,
+    "changed": 1,
+    "tracked": 0
+  }
+}

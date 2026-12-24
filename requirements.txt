@@ -1,0 +1,8 @@
+fastapi==0.115.14
+uvicorn==0.35.0
+pydantic==2.11.7
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.32.0
+numpy==2.4.6
+opencv-python==5.1.0.95
+imageio-ffmpeg==0.8.2

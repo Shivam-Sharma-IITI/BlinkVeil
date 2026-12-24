@@ -1,0 +1,131 @@
+{
+  "clips": {
+    "profile": {
+      "events": {
+        "Full name": {
+          "kind": "person",
+          "frames": 60,
+          "passed": 60
+        },
+        "Email address": {
+          "kind": "email",
+          "frames": 60,
+          "passed": 60
+        },
+        "Phone number": {
+          "kind": "phone",
+          "frames": 60,
+          "passed": 60
+        },
+        "Product": {
+          "kind": "control",
+          "frames": 60,
+          "passed": 60
+        },
+        "Department": {
+          "kind": "control",
+          "frames": 60,
+          "passed": 60
+        },
+        "Time zone": {
+          "kind": "control",
+          "frames": 60,
+          "passed": 60
+        },
+        "Notification": {
+          "kind": "email",
+          "frames": 6,
+          "passed": 6
+        }
+      },
+      "scanSeconds": 6.54,
+      "stats": {
+        "sampled": 2,
+        "changed": 1,
+        "tracked": 0
+      }
+    },
+    "editor": {
+      "events": {
+        "Workspace": {
+          "kind": "control",
+          "frames": 60,
+          "passed": 60
+        },
+        "Host": {
+          "kind": "ip",
+          "frames": 60,
+          "passed": 60
+        },
+        "Path": {
+          "kind": "path",
+          "frames": 60,
+          "passed": 60
+        },
+        "Refresh": {
+          "kind": "control",
+          "frames": 60,
+          "passed": 60
+        },
+        "Logging": {
+          "kind": "control",
+          "frames": 60,
+          "passed": 60
+        },
+        "Key": {
+          "kind": "secret",
+          "frames": 36,
+          "passed": 36
+        }
+      },
+      "scanSeconds": 6.33,
+      "stats": {
+        "sampled": 2,
+        "changed": 0,
+        "tracked": 0
+      }
+    },
+    "scroll": {
+      "events": {
+        "Studio email": {
+          "kind": "email",
+          "frames": 72,
+          "passed": 72
+        },
+        "Studio phone": {
+          "kind": "phone",
+          "frames": 72,
+          "passed": 72
+        },
+        "Group title": {
+          "kind": "control",
+          "frames": 72,
+          "passed": 72
+        },
+        "Other group": {
+          "kind": "control",
+          "frames": 72,
+          "passed": 72
+        }
+      },
+      "scanSeconds": 9.18,
+      "stats": {
+        "sampled": 4,
+        "changed": 0,
+        "tracked": 2
+      }
+    }
+  },
+  "targets": {
+    "events": 9,
+    "passedAllFrames": 9,
+    "regionFrames": 486,
+    "passedRegionFrames": 486
+  },
+  "controls": {
+    "events": 8,
+    "passedAllFrames": 8,
+    "regionFrames": 504,
+    "passedRegionFrames": 504
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "masks": [
+    {
+      "id": "m1",
+      "group": "g1",
+      "kind": "ip",
+      "start": 0,
+      "end": 60,
+      "x": 117,
+      "y": 162,
+      "w": 287,
+      "h": 39,
+      "first": 0,
+      "until": 60,
+      "confidence": 0.992,
+      "at": 0
+    },
+    {
+      "id": "m2",
+      "group": "g2",
+      "kind": "path",
+      "start": 0,
+      "end": 60,
+      "x": 117,
+      "y": 210,
+      "w": 393,
+      "h": 40,
+      "first": 0,
+      "until": 60,
+      "confidence": 0.993,
+      "at": 0
+    },
+    {
+      "id": "m3",
+      "group": "g3",
+      "kind": "secret",
+      "start": 15,
+      "end": 60,
+      "x": 116,
+      "y": 355,
+      "w": 391,
+      "h": 39,
+      "first": 24,
+      "until": 60,
+      "confidence": 0.962,
+      "at": 24
+    }
+  ],
+  "links": [],
+  "stats": {
+    "sampled": 2,
+    "changed": 0,
+    "tracked": 0
+  },
+  "frames": 60
+}
