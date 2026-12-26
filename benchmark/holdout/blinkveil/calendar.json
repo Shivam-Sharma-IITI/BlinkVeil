@@ -1,0 +1,94 @@
+{
+  "scan": {
+    "masks": [
+      {
+        "id": "m1",
+        "group": "g1",
+        "kind": "email",
+        "start": 0,
+        "end": 48,
+        "x": 338,
+        "y": 329,
+        "w": 228,
+        "h": 40,
+        "first": 0,
+        "until": 48,
+        "confidence": 1.0,
+        "at": 0,
+        "motion": [
+          [
+            4,
+            0,
+            -13
+          ],
+          [
+            8,
+            0,
+            -26
+          ],
+          [
+            12,
+            0,
+            -39
+          ],
+          [
+            16,
+            0,
+            -52
+          ],
+          [
+            20,
+            0,
+            -65
+          ],
+          [
+            24,
+            0,
+            -78
+          ]
+        ]
+      },
+      {
+        "id": "m2",
+        "group": "g2",
+        "kind": "email",
+        "start": 8,
+        "end": 12,
+        "x": 858,
+        "y": 97,
+        "w": 205,
+        "h": 36,
+        "first": 9,
+        "until": 10,
+        "confidence": 0.997,
+        "at": 9
+      }
+    ],
+    "links": [],
+    "stats": {
+      "sampled": 5,
+      "changed": 4,
+      "tracked": 1
+    }
+  },
+  "first": {
+    "frames": 48,
+    "verifiedFrames": 48,
+    "maskedFrames": 48,
+    "failedFrames": [],
+    "audit": {
+      "frames": 48,
+      "candidates": 11,
+      "reads": 11,
+      "reused": 0,
+      "translated": 7,
+      "skipped": 0,
+      "truncated": false,
+      "findings": []
+    }
+  },
+  "fixed": null,
+  "scanTime": 9.3,
+  "elapsed": 24.61,
+  "total": 24.61
+}

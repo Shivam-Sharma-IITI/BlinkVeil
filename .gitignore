@@ -4,6 +4,7 @@ __pycache__/
 .env*
 *.mp4
 !sample.mp4
+!static/trials/*/*.mp4
 *.avi
 *.webm
 *.mov
@@ -13,3 +14,6 @@ BlinkVeil-report*.json
 .vscode/
 
 local-install.flag
+
+ui-artifacts/
+Walkthrough/BlinkVeil-2.1-my-voice.mp4

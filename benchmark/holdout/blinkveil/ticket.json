@@ -1,0 +1,47 @@
+{
+  "scan": {
+    "masks": [
+      {
+        "id": "m1",
+        "group": "g1",
+        "kind": "email",
+        "start": 0,
+        "end": 48,
+        "x": 357,
+        "y": 267,
+        "w": 244,
+        "h": 46,
+        "first": 0,
+        "until": 48,
+        "confidence": 0.999,
+        "at": 0
+      }
+    ],
+    "links": [],
+    "stats": {
+      "sampled": 2,
+      "changed": 0,
+      "tracked": 0
+    }
+  },
+  "first": {
+    "frames": 48,
+    "verifiedFrames": 48,
+    "maskedFrames": 48,
+    "failedFrames": [],
+    "audit": {
+      "frames": 48,
+      "candidates": 3,
+      "reads": 2,
+      "reused": 1,
+      "translated": 0,
+      "skipped": 0,
+      "truncated": false,
+      "findings": []
+    }
+  },
+  "fixed": null,
+  "scanTime": 4.53,
+  "elapsed": 9.06,
+  "total": 9.06
+}

@@ -10,6 +10,7 @@ import re
 import unicodedata
 
 LABELS = {
+    "login": "workspace login|account handle|workspace handle|school login|student login|sign-in handle",
     "organization": "employer|current employer|employer name|employing organization|workplace|place of employment|employing company|school attended|current school|university name",
     "person": "full name|first name|last name|family name|given name|legal name|display name|employee name|account holder|patient name|student name|customer name|recipient name|contact name|cardholder name|applicant name|your name|name on card|beneficiary name",
     "address": "residential address|mailing address|street address|home address|shipping address|billing address|postal address|permanent address|delivery address|address line 1|address line 2|current address",
@@ -43,7 +44,35 @@ def fit():
     return weights, [(kind, vector(f, weights)) for kind,f in rows]
 
 
+_ACCESS_LABEL = re.compile(
+    r"(?:your|use|enter|the|useyour)?(?:sms|email|account|device)?"
+    r"(?:(?:signin|login|security|auth(?:entication)?|verification|validation|"
+    r"confirm(?:ation)?|2fa|mfa|twofactor(?:authentication)?|access|pass|onetime(?:login|verification)?)code|"
+    r"onetimepassword|onetimepin|otp(?:code)?)(?:is)?", re.I)
+
+
+def code_label(text):
+    return bool(_ACCESS_LABEL.fullmatch(words(text)))
+
+
+def inline_code(text):
+    s = unicodedata.normalize('NFKC',text)
+    for m in re.finditer(r"(?<!\d)\d(?:[\s-]?\d){3,7}(?![\s-]?\d)",s):
+        prefix = s[:m.start()].strip()
+        suffix = s[m.end():].strip()
+        if code_label(prefix) or (not prefix and re.match(
+                r"(?i)^is (?:your |the )?(?:one.time |sign.in |login |verification |security |two.factor |authentication |access )?(?:code|otp)\b",suffix)):
+            return words(m.group())
+    return None
+
+
 def classify(label):
+    if code_label(label):
+        return "otp"
+    # Regular prose can contain the words of a field label. Do not treat
+    # instructions to edit a form as if they were the form itself.
+    if re.search(r"(?i)^\s*(?:please\b|change\b|update\b|enter\b|edit\b|how\b|add\b|confirm\b)",label):
+        return None
     if not 5 <= len(words(label)) <= 32:
         return None
     weights, rows = fit()
@@ -64,6 +93,10 @@ def possible(kind, s):
         return False
     if re.match(r"(?i)^(your |enter |add |confirm |set |type |edit |please |choose |example|select |click |change |reset )", s):
         return False
+    if kind=='otp':
+        return bool(re.fullmatch(r"\d(?:[\s-]?\d){3,7}",unicodedata.normalize('NFKC',s)))
+    if kind=='login':
+        return bool(re.fullmatch(r"(?i)[\w.-]{3,30}[/\\][\w.-]{4,45}",s.replace(' ','')))
     if kind=='organization':
         return 3 <= len(s) <= 80 and any(c.isalpha() for c in s) and '@' not in s
     if kind=='person':
@@ -72,7 +105,10 @@ def possible(kind, s):
         return 4 <= len(s) <= 56 and any(c.isdigit() for c in s) and '@' not in s
     if kind=='secret':
         return 6 <= len(s) <= 180 and (' ' not in s or any(c.isdigit() for c in s))
-    return 6 <= len(s) <= 125 and '@' not in s and (' ' in s or any(c.isdigit() for c in s))
+    return 6 <= len(s) <= 125 and '@' not in s and words(s) not in {
+        'replyto','sendto','firstname','displayname','viewprofile','lastupdated',
+        'contactsupport','learnmore','goback','savechanges','moreinformation'
+    } and (' ' in s or any(c.isdigit() for c in s))
 
 
 def contextual(items):
@@ -95,11 +131,43 @@ def contextual(items):
                 continue
             same = a>=r-2 and a-r<220 and abs((y+b)-(t+v))<max(b-y,v-t)
             below = 0 <= t-b <= min(82,max(42,(b-y)*2.7)) and abs(a-x)<75
+            if kind=="otp":
+                below |= 0 <= t-b <= min(110,max(52,(b-y)*3)) and abs((a+u)-(x+r))<=145
+                if not re.fullmatch(r"[\d\s-]+",s.strip()):
+                    continue
             if same or below:
                 cost = (a-r)*.6 if same else (t-b)+abs(a-x)*.6
                 options.append((cost,j))
         if options:
             j=min(options)[1]
+            if kind=='otp':
+                # Some readers split widely spaced codes. Require adjacent,
+                # aligned numeric runs under a specific authentication label.
+                # When the second half is nearer the label than the first,
+                # sweep left first to avoid hiding only half of the code.
+                a,t,u,v,s,_=items[j]
+                for k in sorted(range(len(items)),key=lambda k:-items[k][0]):
+                    q,p,f,g,val,conf=items[k]
+                    if (q<a and conf>=.5 and -2<=a-f<=38 and abs(p+g-t-v)<=max(v-t,12)
+                        and val.strip().isdigit() and len(words(s))+len(val.strip())<=8):
+                        a=q
+                        s=val+s
+                        j=k
+                ids=[j]
+                a,t,u,v,s,_=items[j]
+                number=words(s)
+                for k in sorted(range(len(items)),key=lambda k:items[k][0]):
+                    q,p,f,g,val,conf=items[k]
+                    if (k==j or conf<.5 or not -2<=q-u<=38 or abs(p+g-t-v)>max(v-t,12)
+                        or not val.strip().isdigit() or len(number)+len(val.strip())>8):
+                        continue
+                    ids.append(k)
+                    number+=val.strip()
+                    u=f
+                if 4<=len(number)<=8 and number.isdigit():
+                    for k in ids:
+                        out[k]='otp'
+                continue
             if not labels[j] and possible(kind,items[j][4]):
                 out[j]=kind
     return out

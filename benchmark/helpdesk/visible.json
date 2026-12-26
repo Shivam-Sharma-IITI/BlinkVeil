@@ -1,0 +1,23 @@
+{
+  "source": {
+    "main email": 60,
+    "phone": 60,
+    "sign-in code": 24,
+    "flash email": 3,
+    "control: Reply to": 60
+  },
+  "previous": {
+    "main email": 0,
+    "phone": 0,
+    "sign-in code": 24,
+    "flash email": 0,
+    "control: Reply to": 0
+  },
+  "current": {
+    "main email": 0,
+    "phone": 0,
+    "sign-in code": 0,
+    "flash email": 0,
+    "control: Reply to": 60
+  }
+}

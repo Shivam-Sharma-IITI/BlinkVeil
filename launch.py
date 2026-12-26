@@ -5,7 +5,7 @@ from urllib.request import urlopen
 import webbrowser
 import os
 
-port = int(os.getenv("BLINKVEIL_PORT", "8766"))
+port = int(os.getenv("BLINKVEIL_PORT", "8786"))
 url = f"http://127.0.0.1:{port}/"
 
 

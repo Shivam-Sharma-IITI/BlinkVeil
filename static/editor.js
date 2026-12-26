@@ -2,6 +2,8 @@
 const $=id=>document.getElementById(id), video=$('video'), dialog=$('dialog'), fps=24;
 const offline=window.BLINKVEIL_REEL || null;
 const types={
+ otp:['Sign-in code','key-round','#ffcf72'],
+ login:['Workspace login','user-round','#9de8fa'],
  person:['Name','user-round','#ff95b9'],identifier:['Personal ID','id-card','#ef99ed'],
  organization:['Workplace','building-2','#f3d98c'],address:['Street address','map-pin','#8dc9a4'],
  email:['Email address','mail','#bf9dff'],phone:['Phone number','phone','#6bdac9'],
@@ -36,6 +38,7 @@ async function api(path,data){
 }
 const release=id=>!offline&&id&&fetch('/api/'+id+'/close',{method:'POST',keepalive:true,headers:{'X-BlinkVeil':'editor'}}).catch(()=>{});
 function modal(title,html,locked=false){
+ $('lv').pause();
  video.pause();dialog.classList.remove('roomy');$('modalTitle').textContent=title;$('modal').innerHTML=html;
  $('close').hidden=locked;icons();if(!dialog.open)dialog.showModal();
 }
@@ -66,6 +69,8 @@ async function job(title,path,body,done,fresh=false){
  finally{pending=false}
 }
 const samples={
+ version:['Version number','Review a mistaken IP address mask','2s'],
+ trail:['Identity trail','Four screens, one login and no complete email','8s'],
  sample:['Profile walkthrough','A six-frame notification','12s'],
  clues:['Scattered clues','Name, employer and email across three screens','9s'],
  scroll:['Scrolling contacts','Follow a phone number and email','3s'],
@@ -79,7 +84,7 @@ function openVideo(){
 }
 function gallery(){
  modal('Sample recordings','<p>These clips use fictional details and precomputed scans. Opening a clip replaces your edits.</p><div class="gallery">'+Object.entries(samples).map(([id,[label,desc,duration]],i)=>
- '<button class="choice" data-case="'+id+'"><span class="catIcon">'+icon(['monitor-play','link-2','mouse-pointer-2','key-round','user-round'][i])+'</span><span><b>'+label+'</b><small>'+desc+'</small></span><small class="right">'+duration+'</small></button>').join('')+'</div><p>'+(offline?'This interactive preview works offline. Run the Python app to scan and export your own videos.':'To run the local scanner on a sample, open it and click Rescan.')+'</p>');
+ '<button class="choice" data-case="'+id+'"><span class="catIcon">'+icon(['link-2','monitor-play','link-2','mouse-pointer-2','key-round','user-round'][i])+'</span><span><b>'+label+'</b><small>'+desc+'</small></span><small class="right">'+duration+'</small></button>').join('')+'</div><p>'+(offline?'This interactive preview works offline. Run the Python app to scan and export your own videos.':'To run the local scanner on a sample, open it and click Rescan.')+'</p>');
  $('modal').querySelectorAll('[data-case]').forEach(el=>el.onclick=()=>{dismiss();demo(el.dataset.case)});
 }
 $('sample').onclick=$('examples').onclick=gallery;
@@ -93,14 +98,15 @@ function loadFile(f){
  if(f.size>300*1024*1024)return fail(Error('Choose a clip under 300 MB.'));
  job('Scanning recording','open',f,r=>load(r,f.name,false),true);
 }
-function demo(id='sample'){
- const open=r=>load(r,samples[id][0]+'.mp4',id);
+function demo(id='sample',done=null){
+ const open=r=>{load(r,samples[id][0]+'.mp4',id);if(done)done()};
  if(offline)return open({...offline[id],key:id});
  job('Opening sample','sample/'+id,{},open,true);
 }
 window.addEventListener('pagehide',e=>{if(!e.persisted)release(key)});
 setInterval(()=>{if(!offline&&key&&!document.hidden)api(key).catch(()=>{})},300000);
 function load(r,file,isDemo){
+ showEditor();
  const old=key;key=r.key;frames=r.frames;stats=r.stats;sample=!!isDemo;name=file;clipId=isDemo||'';
  clues=r.links||[];hasAudio=!!r.audio;drawMode(false);sourceMasks=r.masks;
  masks=r.masks.map(m=>({...m,enabled:true}));phrases=[];expanded.clear();selected='';thumbnails=[];
@@ -108,7 +114,7 @@ function load(r,file,isDemo){
  video.src=offline?offline[key].video:'/api/'+key+'/video';video.load();$('zoom').value=100;$('line').style.width='';$('scroll').scrollLeft=0;
  $('cover').dataset.sig='reset';
  video.onloadedmetadata=()=>{video.playbackRate=Number($('speed').value);seek(clipId==='sample'?30:0);makeStrip(key)};
- mode(true);render();release(old);
+ mode(true);render();if(old!==key&&old!==liveKey)release(old);
  if(!sample)toast('Scan complete · '+masks.length+' detections');
 }
 function scan(){
@@ -130,14 +136,16 @@ function render(){
  masks.forEach(m=>{if(!groups.has(m.group))groups.set(m.group,[]);groups.get(m.group).push(m)});
  $('count').textContent=masks.length;$('selected').textContent=n+' of '+masks.length+' selected';
  $('toggle').textContent=n===masks.length?'Deselect all':'Select all';$('toggle').disabled=!masks.length;
- $('export').disabled=!n&&!offline;$('total').textContent='720p  ·  24 fps  ·  '+(hasAudio?'Muted preview':'No audio');
+ $('export').disabled=!frames;
+ if(!offline)$('export').innerHTML=n?icon('download')+'Export<span class="wide"> video</span>':icon('scan-eye')+'Check again';
+ $('total').textContent='720p  ·  24 fps  ·  '+(hasAudio?'Muted preview':'No audio');
  const summary=reviewState();
  $('audit').classList.toggle('warning',summary.remaining>0);
  $('audit').title=summary.remaining+' unmasked appearances · '+clues.length+' possible links';
  let html='';
  for(const [g,list] of groups){
   const m=list[0],[title,symbol,c]=types[m.kind],num=list.filter(a=>a.enabled).length;
-  const text=(list.length>1?list.length+' appearances':'1 appearance')+(list.some(a=>a.motion?.length)?' · Tracked':'');
+  const text=(list.length>1?list.length+' appearances':'1 appearance')+(list.some(a=>a.motion?.length)?' · Tracked':'')+(m.repair?' · Repaired':'');
   const state=num===list.length?'true':num?'mixed':'false',open=expanded.has(g);
   html+='<div class="group" data-group="'+g+'" style="--c:'+c+'"><div class="cat">'+
    '<button class="catMain" data-expand="'+g+'" aria-expanded="'+open+'"><span class="catIcon">'+icon(symbol)+'</span><span><b>'+title+'</b><small>'+text+'</small></span>'+icon(open?'chevron-down':'chevron-right')+'</button>'+
@@ -376,38 +384,102 @@ new ResizeObserver(()=>{if(frames){ruler();drawStrip()}}).observe($('strip'));
 function stat(k,v){return '<div class="stat"><span>'+k+'</span><b>'+v+'</b></div>'}
 $('export').onclick=()=>{
  const list=active(),n=masks.length-list.length,risk=reviewState();
+ if(!list.length)return runExport(false);
  modal('Export video','<p>Selected masks will be permanently rendered as solid black rectangles. The original file stays unchanged.</p>'+
   stat('Format','MP4 · 720p · 24 fps')+(hasAudio?'<label class="audioChoice"><input id="audio" type="checkbox"> Keep original audio</label><p>Audio is removed by default. If kept, speech and background sounds are not redacted.</p>':stat('Audio','No source audio'))+stat('Selected masks',list.length+' of '+masks.length)+
   (risk.remaining?'<p class="error">'+risk.remaining+' detected '+(risk.remaining===1?'appearance needs':'appearances need')+' review. A mask is off, moved or shortened.'+
    (risk.remainingPairs?' Possible links still visible — '+risk.remainingPairs+'.':'')+'</p><button id="checkAgain">Review before export</button>':
    n?'<p class="error">Some manual masks are off.</p>':'')+
-  '<div class="note">'+icon('shield-check')+'BlinkVeil will check the exported pixels inside each selected mask.</div><div class="actions"><button id="render" class="primary">'+icon('download')+'Render & verify</button></div>');
+  '<div class="note">'+icon('shield-check')+'Checks the masks, then searches the decoded MP4 for anything left readable. You choose which findings to repair.</div><div class="actions"><button id="render" class="primary">'+icon('download')+'Render & verify</button></div>');
  if($('checkAgain'))$('checkAgain').onclick=audit;
- $('render').onclick=()=>job('Exporting video',key+'/export',{keep_audio:!!$('audio')?.checked,masks:list.map(({start,end,x,y,w,h,motion})=>({start,end,x,y,w,h,motion}))},r=>report(r.report,list));
+ $('render').onclick=()=>runExport(!!$('audio')?.checked);
 };
-function report(r,list){
- const errors=r.failedFrames.length;
- modal(errors?'Review required':'Video ready',
- '<p>'+(errors?'Mask checks failed. Return to the first affected frame and adjust the mask.':'The exported video passed the selected mask checks. Review the file before sharing.')+'</p>'+
- stat('Audio',r.audio==='retained'?'Retained · unredacted':'Removed')+stat('Frames checked',r.frames)+stat('Masked frames verified',r.verifiedFrames+' / '+r.maskedFrames)+stat('Failed frames',errors)+
- '<div class="note">'+icon('info')+'This checks mask interiors. It cannot confirm that every private detail was detected.</div>'+
+function runExport(keep_audio,history=[]){
+ const list=active();
+ const body={keep_audio,phrases,masks:list.map(({start,end,x,y,w,h,motion})=>({start,end,x,y,w,h,motion}))};
+ return job(!list.length?'Checking the source':history.length?'Rebuilding and checking again':'Exporting and checking',key+'/export',body,r=>report(r.report,list,history));
+}
+function overlapsDisabled(a){
+ return masks.some(m=>{
+  if(m.enabled||m.end<=a.start||a.end<=m.start)return false;
+  const b=position(m,a.at);
+  return Math.max(b.x,a.x)<Math.min(b.x+b.w,a.x+a.w)&&Math.max(b.y,a.y)<Math.min(b.y+b.h,a.y+a.h);
+ });
+}
+function saveJson(file,data){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function report(r,list,history=[]){
+ const errors=r.failedFrames.length,a=r.audit,findings=a?.findings||[],n=findings.length;
+ const capped=a?.skipped||a?.truncated;
+ const title=errors?'Mask check failed':n?'Review '+n+' possible exposure'+(n===1?'':'s'):capped?'Partial second pass':r.sourceOnly?'Source checked':history.length?'Repair checked':'Export checked';
+ const download='<a href="/api/'+key+'/export" class="btn '+(n||capped?'':'primary')+'" download="BlinkVeil-redacted.mp4">'+icon('download')+(n?'Save as is':'Save MP4')+'</a>';
+ let html=history.length?'<div class="duo"><div><small>Second-pass findings</small><b>'+[...history.map(h=>h.found),n].join(' → ')+'</b></div><div><small>Repairs applied</small><b>'+history.reduce((s,h)=>s+h.added,0)+'</b></div></div>':'';
+ html+=errors?'<p>Return to the first failed frame and adjust the mask.</p>':
+    r.sourceOnly?'<p>No masks selected. The second pass examined the source. Add a mask to export.</p>':
+    '<p>Audio '+(r.audio==='retained'?'retained without redaction.':'removed.')+' Mask interiors checked on '+r.verifiedFrames+' of '+r.maskedFrames+' masked frames.</p>';
+ if(a){
+  html+=stat('Frames checked for changes',a.frames)+stat('OCR reads · second pass',a.reads)+stat('Repeated patches filtered',a.translated+a.reused);
+  if(capped)html+='<p class="error">'+(a.skipped?a.skipped+' candidate regions skipped at the OCR limit. ':'')+(a.truncated?'The finding limit was reached. ':'')+'Review manually or use a shorter clip.</p>';
+  if(n){
+   html+='<h3>Still visible to the scanner</h3><p>Check the proposed intervals. Matches near disabled masks start unchecked.</p><div class="findings">';
+   for(const [i,f] of findings.entries()){
+    const kept=overlapsDisabled(f);
+    html+='<div class="finding"><input type="checkbox" aria-label="Repair finding '+(i+1)+'" data-repair="'+i+'" '+(kept?'':'checked')+'><button class="plain" data-see="'+i+'">'+types[f.kind][0]+' · '+time(f.at)+icon('arrow-right')+'</button><span class="right">'+(kept?'Mask off · ':'')+'f'+f.start+'–'+(f.end-1)+'</span></div>';
+   }
+   html+='</div><div id="revealFinding" hidden></div><button class="primary" id="repair">Repair selected &amp; recheck</button>';
+  }else html+='<p class="clearLine">No additional matches in the sampled regions.</p>';
+ }
+ html+='<div class="note">'+icon('info')+'OCR samples changes and can miss text. Frame checks cover selected mask interiors only. Review before sharing.</div>'+
  '<div class="actions"><button id="report">'+icon('file-check-2')+'Report</button>'+
- (errors?'<button id="review">Review frame</button>':'<a href="/api/'+key+'/export" class="btn primary" download="BlinkVeil-redacted.mp4">'+icon('download')+'Save MP4</a>')+'</div>');
- if(errors)$('review').onclick=()=>{dismiss();seek(r.failedFrames[0])};
- $('report').onclick=()=>{
-  const data={product:'BlinkVeil',version:2,source:sample?'Synthetic sample':'Local video',fps:24,resolution:'1280x720',audio:r.audio,ocr:stats,review:reviewState(),
-    coverage:r,maskCount:list.length,skipped:masks.length-list.length,
-    masks:list.map(({kind,start,end,x,y,w,h,motion})=>({kind,start,endExclusive:end,x,y,w,h,motion})),
-    scope:'Decoded black mask interiors only, up to 3 px edge tolerance. Undetected or unchecked details may remain.'};
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
-  a.download='BlinkVeil-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
- };
+ (errors?'<button id="review">Review frame</button>':r.sourceOnly?'<button id="review">Editor</button>':download)+'</div>';
+ modal(title,html);dialog.classList.add('roomy');dialog.scrollTop=0;
+ if($('review'))$('review').onclick=()=>{dismiss();if(errors)seek(r.failedFrames[0])};
+ if(n){
+  const checks=Array.from($('modal').querySelectorAll('[data-repair]'));
+  const marked=()=>checks.filter(c=>c.checked).map(c=>findings[+c.dataset.repair]);
+  const updateBtn=()=>{$('repair').disabled=!marked().length};
+  checks.forEach(c=>c.onchange=updateBtn);updateBtn();
+  $('modal').querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{
+   const a=findings[+b.dataset.see],area=$('revealFinding');
+   if(!area.hidden&&area.dataset.index===b.dataset.see){area.hidden=true;area.replaceChildren();return}
+   area.dataset.index=b.dataset.see;area.hidden=false;
+   area.innerHTML='<div>Decoded '+(r.sourceOnly?'source':'export')+' · f'+a.at+' <button class="plain" id="hideFinding">Hide</button></div><canvas width="'+a.w+'" height="'+a.h+'"></canvas><button id="jumpFinding">Edit this frame</button>';
+   drawEvidence(area.querySelector('canvas'),'/api/'+key+'/'+(r.sourceOnly?'video':'export'),a.at,[a.x,a.y,a.x+a.w,a.y+a.h]);
+   $('hideFinding').onclick=()=>{area.hidden=true;area.replaceChildren()};
+   $('jumpFinding').onclick=()=>{
+    dismiss();selected='';mode(true);seek(a.at);
+    const guide=document.createElement('div');guide.className='proposed';guide.style.cssText=geometry(a);
+    $('cover').append(guide);
+    const clear=()=>guide.remove();
+    video.addEventListener('play',clear,{once:true});setTimeout(clear,6000);
+    toast('Proposed region · draw a new mask here or export again');
+   };
+  });
+  $('repair').onclick=()=>{
+   const add=marked(),batch=++serial;
+   if(masks.length+add.length>2000)return fail(Error('Too many masks. Try a shorter clip.'));
+   for(const f of add){
+    const src={...f,id:'fix'+batch+'_'+f.id,group:'fix'+batch+'_'+f.group,repair:true};
+    sourceMasks=[...sourceMasks,src];masks.push({...src,enabled:true});
+   }
+   $('cover').dataset.sig='repair';mode(true);render();seek(add[0].at);
+   runExport(r.audio==='retained',[...history,{found:n,added:add.length,reads:a.reads,skipped:a.skipped}]);
+  };
+ }
+ $('report').onclick=()=>saveJson('BlinkVeil-report.json',{
+    product:'BlinkVeil 2.1',source:sample?'Synthetic sample':'Local video',fps:24,resolution:'1280x720',audio:r.audio,
+    ocr:stats,review:reviewState(),links:clues,coverage:r,repairHistory:history,maskCount:list.length,
+    skipped:masks.length-list.length,masks:list.map(({kind,start,end,x,y,w,h,motion,repair,group})=>({group,kind,start,endExclusive:end,x,y,w,h,motion,repair})),
+    scope:'Zero-based frames. Selected black interiors only, up to 3 px edge tolerance. Additional OCR samples visual changes. No audio analysis or guarantee.'});
 }
 $('info').onclick=()=>modal('Local processing','<p>BlinkVeil runs on this computer. It reads text using RapidOCR and matches common email, phone, IPv4, file path and credential patterns. A local field classifier links likely names, employers, addresses and IDs to labels. Add a keyword for other text.</p>'+
  stat('Motion tracks',stats.tracked||0)+stat('Source',sample?'Pre-scanned sample':'Local recording')+stat('Frames read by OCR',stats.sampled||0)+stat('Extra scans between regular checks',stats.changed||0)+
  '<br><p>Audio is removed unless you choose to keep it. Work copies are temporary. Opening another clip or closing the tab requests cleanup. Inactive sessions expire after one hour. Your original files and downloads stay on disk.</p>');
 $('shortcuts').onclick=()=>modal('Keyboard shortcuts',stat('Play or pause','Space')+stat('Step one frame','← / →')+stat('Original / redacted','R')+stat('Draw a mask','M')+stat('Fullscreen','F')+stat('Open a video','O')+stat('Cancel drawing','Esc'));
 document.onkeydown=e=>{
+ if(document.body.classList.contains('inLab'))return labKeys(e);
  if(dialog.open||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
  if(e.code==='Space'&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))return;
  const actions={Space:play,ArrowLeft:()=>seek(frame-1),ArrowRight:()=>seek(frame+1),KeyR:()=>mode(!redacted()),KeyM:()=>drawMode(!drawing),KeyF:()=>$('full').click(),KeyO:openVideo,Escape:()=>drawMode(false)};

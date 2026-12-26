@@ -2,14 +2,71 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BlinkVeil — Local video redaction</title>
+<title>BlinkVeil 2.1 — Local video redaction</title>
 <link rel="icon" href="/static/blink.svg"><link rel="stylesheet" href="/static/editor.css">
 <link rel="stylesheet" href="/static/review.css">
-<script src="/static/icons.js" defer></script><script src="/static/editor.js" defer></script><script src="/static/review.js" defer></script>
+<link rel="stylesheet" href="/static/lab.css">
+<link rel="stylesheet" href="/static/trail.css">
+<script src="/static/icons.js" defer></script><script src="/static/editor.js" defer></script><script src="/static/review.js" defer></script><script src="/static/lab.js" defer></script>
+<script src="/static/evidence.js" defer></script><script src="/static/proof.js" defer></script><script src="/static/trail.js" defer></script>
 </head>
-<body>
+<body class="inLab" data-tab="trail">
+<section id="lab" aria-label="Privacy lab">
+ <div class="labNav">
+  <div class="brand"><img src="/static/blink.svg" alt="">BlinkVeil <span class="vtag">2.1</span></div>
+  <nav><button id="trailDemo" aria-current="page">Identity trail</button><button id="homeLab">Stress test</button><button id="proofTab">Results</button><button id="toEditor">Editor</button></nav>
+  <div class="tools right"><button class="plain" id="method"><i data-lucide="info"></i> How it works</button><button id="labOpen"><i data-lucide="upload"></i>Open video</button></div>
+ </div>
+ <div id="trailBoard" class="desk"></div>
+ <div id="evidence" class="desk"></div>
+ <div class="labBody">
+  <div class="labIntro">
+   <div><div class="eyebrow"><span class="signal"></span> PRIVACY STRESS TEST</div>
+   <h1 id="question">What slipped through?</h1>
+   <p>Hide a contact, flash a fictional invite, then inspect the actual exported pixels.</p></div>
+   <button class="plain" id="suite"><i data-lucide="gallery-horizontal-end"></i>Test results<i data-lucide="arrow-right"></i></button>
+  </div>
+  <div class="labGrid">
+   <div class="labViewer">
+    <div class="labTools">
+     <div class="segment" aria-label="Test video">
+      <button id="seeSource" data-version="source">Original</button><button id="seeFirst" data-version="first" aria-pressed="true">First export</button><button id="seeFixed" data-version="fixed">Repaired</button>
+     </div>
+     <span id="caseSource" class="right">Recorded run</span>
+    </div>
+    <div class="labScreen" id="lScreen">
+     <video id="lv" muted playsinline disablepictureinpicture preload="auto"></video>
+     <div id="hot" hidden></div><div id="labLoading">Loading test…</div>
+    </div>
+    <div class="labPlay">
+     <div class="tools"><button class="plain" id="lPrev" aria-label="Previous test frame"><i data-lucide="step-back"></i></button><button class="plain" id="lPlay" aria-label="Play in slow motion"><i data-lucide="play"></i></button><button class="plain" id="lNext" aria-label="Next test frame"><i data-lucide="step-forward"></i></button></div>
+     <span id="frameLabel">Frame 16 / 39</span><span id="frameTime">0.67s</span>
+     <button class="plain right" id="toLeak">Jump to leak</button>
+    </div>
+    <div id="cells" role="group" aria-label="Choose a frame"></div>
+    <div class="cellKey"><span><i></i>Other frames</span><span class="hit"><i></i>Exposed</span><span class="safe"><i></i>Covered</span><span class="right">24 fps · ¼ speed</span></div>
+   </div>
+   <div class="labSide">
+    <section class="labReadout" aria-live="polite">
+     <div class="pair"><div><small>Mask checks</small><strong id="pass">—</strong></div><div><small>Exposed frames</small><strong id="exposed">—</strong></div></div>
+     <p id="reveal"></p>
+     <button class="primary" id="fixLab" disabled>See repair</button>
+     <button class="plain" id="detailsLab">Inspect evidence</button>
+    </section>
+    <section class="labSettings">
+     <div class="paramHead"><b>Change the test</b><button class="plain right" id="resetLab">Reset</button></div>
+     <div class="param"><label>Contacts</label><div class="opts" id="motionOpts"><button data-val="still">Still</button><button data-val="scroll">Scrolling</button></div></div>
+     <div class="param"><label>Invite length</label><div class="opts" id="durationOpts"><button data-val="1">1f</button><button data-val="6">6f</button><button data-val="12">12f</button></div></div>
+     <div class="param"><label>Delay in frames</label><div class="opts" id="delayOpts"><button data-val="1">1</button><button data-val="4">4</button><button data-val="7">7</button><button data-val="10">10</button></div></div>
+     <div class="paramEnd"><button id="advanced"><i data-lucide="plus"></i>More tests</button><button id="editTest">Open in editor<i data-lucide="arrow-right"></i></button></div>
+    </section>
+   </div>
+  </div>
+  <div class="labFoot"><span id="labFact"></span><button id="labTerms" class="plain">Scope &amp; limits</button></div>
+ </div>
+</section>
 <header>
- <div class="brand"><img src="/static/blink.svg" alt="">BlinkVeil</div>
+ <button id="backLab" class="brand plain" title="Back to stress test" aria-label="Back to stress test"><img src="/static/blink.svg" alt=""><span>BlinkVeil</span><span class="vtag">Lab</span></button>
  <div class="file"><i data-lucide="file-video"></i><b id="filename">Profile walkthrough.mp4</b><button id="sample" title="Try a different recording">Samples <i data-lucide="chevron-down"></i></button></div>
  <div class="right tools">
   <button class="secure plain" id="info"><i data-lucide="shield-check"></i><span>Local processing</span></button>

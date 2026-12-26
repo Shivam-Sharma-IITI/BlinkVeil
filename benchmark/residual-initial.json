@@ -1,0 +1,179 @@
+[
+  {
+    "case": "dark developer log",
+    "expected": "email",
+    "flagged": [
+      "email"
+    ],
+    "reads": 2,
+    "visibleFrames": 5,
+    "skipped": 0,
+    "detected": true,
+    "exposedAfter": 0
+  },
+  {
+    "case": "light status bar",
+    "expected": "email",
+    "flagged": [
+      "email"
+    ],
+    "reads": 2,
+    "visibleFrames": 4,
+    "skipped": 0,
+    "detected": true,
+    "exposedAfter": 0
+  },
+  {
+    "case": "one frame on dark",
+    "expected": "email",
+    "flagged": [
+      "email"
+    ],
+    "reads": 2,
+    "visibleFrames": 1,
+    "skipped": 0,
+    "detected": true,
+    "exposedAfter": 0
+  },
+  {
+    "case": "phone",
+    "expected": "phone",
+    "flagged": [
+      "phone"
+    ],
+    "reads": 2,
+    "visibleFrames": 8,
+    "skipped": 0,
+    "detected": true,
+    "exposedAfter": 0
+  },
+  {
+    "case": "path in console",
+    "expected": "path",
+    "flagged": [
+      "path"
+    ],
+    "reads": 2,
+    "visibleFrames": 6,
+    "skipped": 0,
+    "detected": true,
+    "exposedAfter": 0
+  },
+  {
+    "case": "long banner",
+    "expected": "email",
+    "flagged": [
+      "email"
+    ],
+    "reads": 2,
+    "visibleFrames": 19,
+    "skipped": 0,
+    "detected": true,
+    "exposedAfter": 0
+  },
+  {
+    "case": "at start",
+    "expected": "email",
+    "flagged": [
+      "email"
+    ],
+    "reads": 2,
+    "visibleFrames": 6,
+    "skipped": 0,
+    "detected": true,
+    "exposedAfter": 0
+  },
+  {
+    "case": "at end",
+    "expected": "email",
+    "flagged": [
+      "email"
+    ],
+    "reads": 3,
+    "visibleFrames": 7,
+    "skipped": 0,
+    "detected": true,
+    "exposedAfter": 0
+  },
+  {
+    "case": "save result",
+    "expected": "control",
+    "flagged": [],
+    "reads": 2,
+    "visibleFrames": 6,
+    "skipped": 0,
+    "falseAlarm": false
+  },
+  {
+    "case": "release version",
+    "expected": "control",
+    "flagged": [],
+    "reads": 2,
+    "visibleFrames": 7,
+    "skipped": 0,
+    "falseAlarm": false
+  },
+  {
+    "case": "build number",
+    "expected": "control",
+    "flagged": [],
+    "reads": 2,
+    "visibleFrames": 8,
+    "skipped": 0,
+    "falseAlarm": false
+  },
+  {
+    "case": "empty label",
+    "expected": "control",
+    "flagged": [],
+    "reads": 2,
+    "visibleFrames": 9,
+    "skipped": 0,
+    "falseAlarm": false
+  },
+  {
+    "case": "four-part version",
+    "expected": "control",
+    "flagged": [
+      "ip"
+    ],
+    "reads": 2,
+    "visibleFrames": 10,
+    "skipped": 0,
+    "falseAlarm": true
+  },
+  {
+    "case": "tiny low contrast",
+    "expected": "email",
+    "flagged": [],
+    "reads": 1,
+    "visibleFrames": 2,
+    "skipped": 0,
+    "detected": false,
+    "exposedAfter": 2
+  },
+  {
+    "case": "moving text",
+    "expected": "email",
+    "flagged": [
+      "email"
+    ],
+    "reads": 10,
+    "visibleFrames": 8,
+    "skipped": 0,
+    "detected": true,
+    "exposedAfter": 0
+  },
+  {
+    "case": "one frame at end",
+    "expected": "email",
+    "flagged": [
+      "email"
+    ],
+    "reads": 2,
+    "visibleFrames": 1,
+    "skipped": 0,
+    "detected": true,
+    "exposedAfter": 0
+  }
+]

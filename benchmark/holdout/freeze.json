@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-26T15:36:53.617022+00:00",
+  "seed": 487726899,
+  "sha256_LF": {
+    "engine.py": "27a49c1c693b902515394138486f06ceece4beff0b7e49a47799d008a62c6e54",
+    "context_model.py": "f0846e156464e3a1528149c4ab8f86d9bd5291b44137ac7e9c8584fd415788db",
+    "tracking.py": "0757979d8f7bb747f8ab9610d97c0bd17782b7dd186ecbfa6ab49a5e17531b90",
+    "exposure.py": "4be49079c0c94c4e0f7df2a4c62e92815f68d835b8c54739d1dd27a961aed16b",
+    "residual.py": "24f7bd5f97f7b8a84e249e2f76acc93acc20783cf353bd1218576644f3ede0d2",
+    "requirements.txt": "d29a4c2fb08b7bafcefab8c57ab255e4a9d9d8fd33f1404812fd84cbcfb016cb"
+  },
+  "protocol": "Eight short, fictional 720p 24 fps clips. New UI layouts after freeze. No keywords, no manual masks. Default scan + black boxes, separate second-pass row for accepting all BlinkVeil suggestions once. In each frame, count an exposed target when over 2% of its original high-contrast glyph pixels remain non-black (max channel > 48). A specified benign control is obscured if > 10% of its original glyph pixels turn black. Report per unique frame, per field-frame, and separately for email. Blind spots and timing included. No general accuracy inference."
+}

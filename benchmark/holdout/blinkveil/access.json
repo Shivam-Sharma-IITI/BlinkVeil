@@ -1,0 +1,62 @@
+{
+  "scan": {
+    "masks": [
+      {
+        "id": "m1",
+        "group": "g1",
+        "kind": "email",
+        "start": 0,
+        "end": 48,
+        "x": 357,
+        "y": 267,
+        "w": 244,
+        "h": 46,
+        "first": 0,
+        "until": 48,
+        "confidence": 0.999,
+        "at": 0
+      },
+      {
+        "id": "m2",
+        "group": "g2",
+        "kind": "otp",
+        "start": 3,
+        "end": 32,
+        "x": 380,
+        "y": 394,
+        "w": 195,
+        "h": 53,
+        "first": 12,
+        "until": 30,
+        "confidence": 1.0,
+        "at": 12
+      }
+    ],
+    "links": [],
+    "stats": {
+      "sampled": 2,
+      "changed": 0,
+      "tracked": 0
+    }
+  },
+  "first": {
+    "frames": 48,
+    "verifiedFrames": 48,
+    "maskedFrames": 48,
+    "failedFrames": [],
+    "audit": {
+      "frames": 48,
+      "candidates": 4,
+      "reads": 3,
+      "reused": 1,
+      "translated": 0,
+      "skipped": 0,
+      "truncated": false,
+      "findings": []
+    }
+  },
+  "fixed": null,
+  "scanTime": 8.14,
+  "elapsed": 14.53,
+  "total": 14.53
+}

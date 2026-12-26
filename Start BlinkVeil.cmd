@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title BlinkVeil - Local video editor
+title BlinkVeil 2.1 - Local video editor
 set "PYTHONUTF8=1"
 set "PYTHONDONTWRITEBYTECODE=1"
 if exist "local-install.flag" if exist "..\..\work\runtime\Scripts\python.exe" (

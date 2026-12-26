@@ -1,0 +1,12 @@
+{
+  "commit": "6cfaadd80ac356e1de830da3cd61464c3c087a79",
+  "chrome": "159.0.8154.113",
+  "scan": 16.73,
+  "elapsed": 35.98,
+  "tracks": [
+    "#1 Email"
+  ],
+  "status": "Found 1 tracked item from 9/9 OCR-sampled frames in 16.6s (0.12\u00d7 realtime). 0 scene-change frames noted.",
+  "verify": "\u2713 Verified: no sensitive items found in 9 decoded output frames",
+  "video": "phone.webm"
+}

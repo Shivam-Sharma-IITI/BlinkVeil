@@ -1,0 +1,88 @@
+{
+  "scan": {
+    "masks": [
+      {
+        "id": "m1",
+        "group": "g1",
+        "kind": "email",
+        "start": 0,
+        "end": 60,
+        "x": 31,
+        "y": 302,
+        "w": 203,
+        "h": 44,
+        "first": 0,
+        "until": 60,
+        "confidence": 0.999,
+        "at": 0
+      },
+      {
+        "id": "m2",
+        "group": "g2",
+        "kind": "phone",
+        "start": 0,
+        "end": 60,
+        "x": 33,
+        "y": 437,
+        "w": 197,
+        "h": 40,
+        "first": 0,
+        "until": 60,
+        "confidence": 0.987,
+        "at": 0
+      },
+      {
+        "id": "m3",
+        "group": "g3",
+        "kind": "otp",
+        "start": 1,
+        "end": 36,
+        "x": 787,
+        "y": 153,
+        "w": 124,
+        "h": 42,
+        "first": 10,
+        "until": 34,
+        "confidence": 0.999,
+        "at": 10
+      },
+      {
+        "id": "m4",
+        "group": "g4",
+        "kind": "email",
+        "start": 34,
+        "end": 48,
+        "x": 686,
+        "y": 590,
+        "w": 200,
+        "h": 33,
+        "first": 43,
+        "until": 46,
+        "confidence": 0.993,
+        "at": 43
+      }
+    ],
+    "links": [],
+    "stats": {
+      "sampled": 3,
+      "changed": 2,
+      "tracked": 0
+    }
+  },
+  "report": {
+    "frames": 60,
+    "verifiedFrames": 60,
+    "maskedFrames": 60,
+    "failedFrames": [],
+    "audit": {
+      "frames": 60,
+      "candidates": 6,
+      "reads": 6,
+      "reused": 0,
+      "translated": 0,
+      "skipped": 0,
+      "truncated": false,
+      "findings": []
+    }
+  }
+}

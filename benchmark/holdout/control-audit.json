@@ -1,0 +1,238 @@
+{
+  "first": {
+    "frames": 48,
+    "clips": [
+      {
+        "confirmed": [],
+        "minCorrelation": 0.9955,
+        "minBrightToBlack": 0.0,
+        "maxBrightToBlack": 0.0,
+        "id": "access",
+        "flags": 0
+      },
+      {
+        "confirmed": [],
+        "minCorrelation": 0.9955,
+        "minBrightToBlack": 0.0,
+        "maxBrightToBlack": 0.0,
+        "id": "ticket",
+        "flags": 0
+      },
+      {
+        "confirmed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "minCorrelation": 0.0,
+        "minBrightToBlack": 1.0,
+        "maxBrightToBlack": 1.0,
+        "id": "editor",
+        "flags": 48
+      },
+      {
+        "confirmed": [],
+        "minCorrelation": 0.9982,
+        "minBrightToBlack": 0.0,
+        "maxBrightToBlack": 0.0,
+        "id": "table",
+        "flags": 0
+      },
+      {
+        "confirmed": [],
+        "minCorrelation": 0.9973,
+        "minBrightToBlack": 0.0,
+        "maxBrightToBlack": 0.0,
+        "id": "calendar",
+        "flags": 0
+      },
+      {
+        "confirmed": [],
+        "minCorrelation": 0.9981,
+        "minBrightToBlack": 0.0,
+        "maxBrightToBlack": 0.0,
+        "id": "receipt",
+        "flags": 0
+      },
+      {
+        "confirmed": [],
+        "minCorrelation": 0.9981,
+        "minBrightToBlack": 0.0,
+        "maxBrightToBlack": 0.0,
+        "id": "chat",
+        "flags": 0
+      },
+      {
+        "confirmed": [],
+        "minCorrelation": 0.9983,
+        "minBrightToBlack": 0.0,
+        "maxBrightToBlack": 0.0,
+        "id": "phone",
+        "flags": 0
+      }
+    ]
+  },
+  "cleanroom": {
+    "frames": 48,
+    "clips": [
+      {
+        "confirmed": [],
+        "minCorrelation": 0.9858,
+        "minBrightToBlack": 0.0,
+        "maxBrightToBlack": 0.0,
+        "id": "access",
+        "flags": 0
+      },
+      {
+        "confirmed": [],
+        "minCorrelation": 0.9858,
+        "minBrightToBlack": 0.0,
+        "maxBrightToBlack": 0.0,
+        "id": "ticket",
+        "flags": 0
+      },
+      {
+        "confirmed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "minCorrelation": 0.2522,
+        "minBrightToBlack": 0.516,
+        "maxBrightToBlack": 0.5232,
+        "id": "editor",
+        "flags": 48
+      },
+      {
+        "confirmed": [],
+        "minCorrelation": 0.9912,
+        "minBrightToBlack": 0.0,
+        "maxBrightToBlack": 0.0,
+        "id": "table",
+        "flags": 0
+      },
+      {
+        "confirmed": [],
+        "minCorrelation": 0.992,
+        "minBrightToBlack": 0.0,
+        "maxBrightToBlack": 0.0,
+        "id": "calendar",
+        "flags": 32
+      },
+      {
+        "confirmed": [],
+        "minCorrelation": 0.9945,
+        "minBrightToBlack": 0.0,
+        "maxBrightToBlack": 0.0,
+        "id": "receipt",
+        "flags": 0
+      },
+      {
+        "confirmed": [],
+        "minCorrelation": 0.988,
+        "minBrightToBlack": 0.0,
+        "maxBrightToBlack": 0.0,
+        "id": "chat",
+        "flags": 0
+      },
+      {
+        "confirmed": [],
+        "minCorrelation": 0.9936,
+        "minBrightToBlack": 0.0,
+        "maxBrightToBlack": 0.0,
+        "id": "phone",
+        "flags": 0
+      }
+    ]
+  }
+}

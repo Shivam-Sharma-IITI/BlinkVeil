@@ -1,0 +1,8 @@
+{
+  "confirmed": [],
+  "minCorrelation": 0.9987,
+  "minBrightToBlack": 0.0,
+  "maxBrightToBlack": 0.0,
+  "exposedFrames": 0,
+  "originalControlFlags": 48
+}

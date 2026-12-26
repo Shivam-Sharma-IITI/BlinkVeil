@@ -16,7 +16,7 @@ from pathlib import Path
 import cv2
 import imageio_ffmpeg as ffmpeg
 import numpy as np
-from context_model import contextual
+from context_model import contextual, inline_code
 from exposure import links
 
 W, H, FPS = 1280, 720, 24
@@ -118,6 +118,9 @@ def attach_audio(dst, audio, frames):
 
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}", re.I)
 _IP = re.compile(r"(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d.])")
+# Accept common OCR substitutions for i/l in an otherwise complete label.
+# Unlabeled four-part numbers still need the user's review.
+_VERSION = re.compile(r"(?:re[l1]ease|vers[i1]on|bu[i1][l1]d|ver\.?)[:#-]?v?\d+(?:\.\d+){3}", re.I)
 _PHONE = re.compile(r"(?<!\d)\+?\(?\d(?:[()\s.-]*\d){9,14}(?!\d)")
 _PATH = re.compile(r"(?:[a-z]:[\\/](?!/)|/(?:users|home|root|private|var|mnt)/|~[/\\])\S+", re.I)
 _SECRET = re.compile(
@@ -134,13 +137,15 @@ def _compact(text):
 def _match(text, phrases):
     # Values are used only as in-memory group keys and never leave this function's caller.
     s = _compact(text)
+    if code := inline_code(text):
+        return "otp",code
     if m := _SECRET.search(text) or _SECRET.search(s):
         return "secret", m.group()
     if m := _EMAIL.search(text) or _EMAIL.search(s):
         return "email", m.group().casefold()
     if m := _PATH.search(s):
         return "path", m.group().casefold()
-    if (m := _IP.search(s)) and all(int(p) < 256 for p in m.group().split(".")):
+    if (m := _IP.search(s)) and not _VERSION.fullmatch(s) and all(int(p) < 256 for p in m.group().split(".")):
         return "ip", m.group()
     if m := _PHONE.search(text):
         return "phone", re.sub(r"\D", "", m.group())
@@ -163,7 +168,11 @@ def _read(frame, phrases, groups):
     for index, (x, y, u, v, text, score) in enumerate(items):
         key = _match(text, phrases)
         if not key and index in hints:
-            key = hints[index], _compact(text).casefold()
+            kind = hints[index]
+            # Keep token boundaries in names, ignore field names on inline
+            # values. These keys exist only during this recognition pass.
+            value = re.split(r'[:=]', text, maxsplit=1)[-1]
+            key = kind, (" ".join(value.split()) if kind=="person" else _compact(value)).casefold()
         if not key:
             # OCR sometimes separates a credential label from its value or
             # breaks a phone number into multiple runs on the same line.
@@ -187,7 +196,8 @@ def _read(frame, phrases, groups):
                     break
         if key:
             group = groups.setdefault(key, f"g{len(groups) + 1}")
-            rect = (max(0, x - 10), max(0, y - 7), min(W, u + 10), min(H, v + 7))
+            height,width = frame.shape[:2] if hasattr(frame,'shape') else (H,W)
+            rect = (max(0, x - 10), max(0, y - 7), min(width, u + 10), min(height, v + 7))
             results.append((group, key[0], round(score, 3), rect))
     return results
 
